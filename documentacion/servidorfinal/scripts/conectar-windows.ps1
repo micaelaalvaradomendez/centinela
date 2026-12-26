@@ -23,7 +23,7 @@ $NodeIp    = "100.116.49.111"
 # no se muestra como destino y no lleva usuario/realm/contrasena: la
 # administracion vive en los materiales de infraestructura del grupo.
 $WebUrl    = "https://${NodeIp}:8006/"
-$ShareLink = "https://login.tailscale.com/admin/invite/7hgHA4tQXPYjS22vFJx421"
+$ShareLink = "https://login.tailscale.com/admin/invite/ENLACE-RETIRADO"
 
 # --- Estado de cada chequeo ------------------------------------------------
 $script:OkTs      = $false

@@ -43,10 +43,10 @@ Primero confirme que **Tailscale esté encendido y conectado**. Después abra la
 URL:         https://100.116.49.111:8006/
 Usuario:     infra
 Realm:       Proxmox VE authentication server
-Contraseña:  Infra2026.
+Contraseña:  [retirada]
 ```
 
-**Enlace de invitación (Device Sharing):** `https://login.tailscale.com/admin/invite/7hgHA4tQXPYjS22vFJx421`
+**Enlace de invitación (Device Sharing):** `https://login.tailscale.com/admin/invite/ENLACE-RETIRADO`
 
 **Vigencia del enlace:** 30 días desde el **27/10/2026**, hasta el **26/11/2026**. Si vence, pida uno nuevo.
 

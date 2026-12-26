@@ -259,14 +259,21 @@ func TestCierreFaseBase(t *testing.T) {
 	t.Run("INF-08B variables SMTP en backend/.env.example y credenciales reales que autentican contra el relay", func(t *testing.T) {
 		// Decisión del 01/10/2026 (se elimina FIX-34): .env.example documenta las 6 variables con
 		// valores de ejemplo; las credenciales reales están en el .env local de cada desarrollador,
-		// en el servidor (INF-08A) y, versionadas a propósito, en test/back/smtp-brevo.env.
+		// en el servidor (INF-08A) y en test/back/smtp-brevo.env, que no se versiona: se crea
+		// copiando smtp-brevo.env.example. Sin ese archivo se omite la parte que usa el relay real.
 		// La prueba conecta, negocia STARTTLS y se autentica contra el relay. No envía ningún correo.
 		example := parseEnvFile(string(readFile(t, sourcePath("backend", ".env.example"))))
-		reference := parseEnvFile(string(readFile(t, "smtp-brevo.env")))
-		for _, variable := range []string{"EMAIL_PROVIDER", "SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "SMTP_FROM"} {
+		variables := []string{"EMAIL_PROVIDER", "SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "SMTP_FROM"}
+		for _, variable := range variables {
 			if _, ok := example[variable]; !ok {
 				t.Errorf("%s no está en backend/.env.example (o está comentada)", variable)
 			}
+		}
+		if _, err := os.Stat("smtp-brevo.env"); os.IsNotExist(err) {
+			t.Skip("falta test/back/smtp-brevo.env: copiar smtp-brevo.env.example y completar las credenciales para probar el relay real")
+		}
+		reference := parseEnvFile(string(readFile(t, "smtp-brevo.env")))
+		for _, variable := range variables {
 			if looksLikePlaceholder(reference[variable]) {
 				t.Errorf("%s en test/back/smtp-brevo.env tiene un valor de ejemplo (%q)", variable, reference[variable])
 			}

@@ -1114,7 +1114,7 @@ Evidencia completa en [test/informe.md](../test/informe.md). Revisiones probadas
 > **Decisión del 01/10/2026:** `.env.example` conserva valores de ejemplo en `SMTP_USER`, `SMTP_PASS` y `SMTP_FROM`. Las credenciales reales están en:
 > - el `.env` local de cada desarrollador;
 > - el servidor (`INF-08A`, según infraestructura);
-> - `test/back/smtp-brevo.env`, versionado a propósito en este repositorio para las pruebas.
+> - `test/back/smtp-brevo.env`, que al cierre del proyecto dejó de versionarse (queda la plantilla `smtp-brevo.env.example`).
 >
 > Por eso se eliminó `FIX-34`.
 >

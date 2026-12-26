@@ -13,7 +13,7 @@ Para que el backend interactúe con la API de Proxmox, debe utilizar las siguien
 PROXMOX_URL=https://100.81.49.19:8006/api2/json
 PROXMOX_NODE=proxmox
 PROXMOX_TOKEN_ID=centi-api@pve!backend-token
-PROXMOX_TOKEN_SECRET=39e714a5-967a-46c2-8de9-af048ae0020f
+PROXMOX_TOKEN_SECRET=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 PROXMOX_INSECURE_SKIP_VERIFY=true
 ```
 
@@ -21,7 +21,7 @@ PROXMOX_INSECURE_SKIP_VERIFY=true
 Cada petición HTTP enviada a la API debe incluir la cabecera estándar de API Token de Proxmox:
 
 ```http
-Authorization: PVEAPIToken=centi-api@pve!backend-token=39e714a5-967a-46c2-8de9-af048ae0020f
+Authorization: PVEAPIToken=centi-api@pve!backend-token=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
 
 > **Requisito de Red:** La IP `100.81.49.19` pertenece a la red privada Tailscale. La máquina o contenedor que ejecute el backend debe estar autenticado en la red para alcanzar el puerto `8006`.
@@ -106,20 +106,20 @@ Proxmox ejecuta operaciones de creación, eliminación y ciclo de vida de forma 
 
 ### 5.1. Consulta de Salud del Host (RF-02)
 ```bash
-curl -k -s -H "Authorization: PVEAPIToken=centi-api@pve!backend-token=39e714a5-967a-46c2-8de9-af048ae0020f" \
+curl -k -s -H "Authorization: PVEAPIToken=centi-api@pve!backend-token=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" \
   https://100.81.49.19:8006/api2/json/nodes/proxmox/status
 ```
 
 ### 5.2. Obtención del siguiente VMID libre
 ```bash
-curl -k -s -H "Authorization: PVEAPIToken=centi-api@pve!backend-token=39e714a5-967a-46c2-8de9-af048ae0020f" \
+curl -k -s -H "Authorization: PVEAPIToken=centi-api@pve!backend-token=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" \
   https://100.81.49.19:8006/api2/json/cluster/nextid
 ```
 
 ### 5.3. Creación de una Máquina Virtual (QEMU)
 ```bash
 curl -k -s -X POST \
-  -H "Authorization: PVEAPIToken=centi-api@pve!backend-token=39e714a5-967a-46c2-8de9-af048ae0020f" \
+  -H "Authorization: PVEAPIToken=centi-api@pve!backend-token=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{
     "vmid": 110,
@@ -139,7 +139,7 @@ curl -k -s -X POST \
 ### 5.4. Destrucción Limpia de una Instancia de Prueba
 ```bash
 curl -k -s -X DELETE \
-  -H "Authorization: PVEAPIToken=centi-api@pve!backend-token=39e714a5-967a-46c2-8de9-af048ae0020f" \
+  -H "Authorization: PVEAPIToken=centi-api@pve!backend-token=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" \
   "https://100.81.49.19:8006/api2/json/nodes/proxmox/qemu/110?purge=1&destroy-unreferenced-disks=1"
 ```
 

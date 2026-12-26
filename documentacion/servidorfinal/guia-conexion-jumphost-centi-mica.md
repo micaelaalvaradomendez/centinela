@@ -67,7 +67,7 @@ Si la persona cuenta con las credenciales de gestión del nodo Proxmox:
    - **URL:** `https://100.116.49.111:8006/`
    - **Usuario:** `infra`
    - **Realm:** `Proxmox VE authentication server`
-   - **Contraseña:** `Infra2026.`
+   - **Contraseña:** `[retirada]`
 2. En el árbol izquierdo, desplegar el nodo `pve-is3-g1`.
 3. Seleccionar el contenedor **`106 (centi-mica)`**.
 4. Hacer clic en **`>_ Consola`** en la barra superior. Se abrirá una sesión interactiva root de inmediato sin requerir claves SSH.

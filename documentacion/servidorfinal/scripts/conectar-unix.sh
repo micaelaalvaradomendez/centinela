@@ -23,7 +23,7 @@ NODE_IP="100.116.49.111"
 # no se muestra como destino y no lleva usuario/realm/contrasena: la
 # administracion vive en los materiales de infraestructura del grupo.
 WEB_URL="https://${NODE_IP}:8006/"
-SHARE_LINK="https://login.tailscale.com/admin/invite/7hgHA4tQXPYjS22vFJx421"
+SHARE_LINK="https://login.tailscale.com/admin/invite/ENLACE-RETIRADO"
 
 # --- Estado de cada chequeo (1 = paso OK) -----------------------------------
 OK_TS=0
